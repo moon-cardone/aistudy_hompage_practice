@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NEURAL LEARN | AI Knowledge Operationalized</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#201f1f",
+                    "surface-container-high": "#2a2a2a",
+                    "on-surface-variant": "#e6beb2",
+                    "tertiary-fixed-dim": "#d1bcff",
+                    "primary": "#ffb59e",
+                    "tertiary-container": "#a178ff",
+                    "on-primary-fixed": "#3a0b00",
+                    "error-container": "#93000a",
+                    "tertiary": "#d1bcff",
+                    "surface-container-lowest": "#0e0e0e",
+                    "surface-container-highest": "#353534",
+                    "on-error": "#690005",
+                    "inverse-on-surface": "#313030",
+                    "surface-variant": "#353534",
+                    "outline-variant": "#5c4037",
+                    "primary-container": "#ff571a",
+                    "background": "#131313",
+                    "surface-dim": "#131313",
+                    "secondary-container": "#00eefc",
+                    "on-background": "#e5e2e1",
+                    "on-primary-container": "#521300",
+                    "outline": "#ad897e",
+                    "surface-bright": "#3a3939",
+                    "on-tertiary-fixed": "#23005b",
+                    "error": "#ffb4ab",
+                    "on-secondary": "#00363a",
+                    "on-primary": "#5e1700",
+                    "secondary-fixed-dim": "#00dbe9",
+                    "inverse-primary": "#ae3200",
+                    "surface-tint": "#ffb59e",
+                    "on-tertiary-container": "#34007f",
+                    "primary-fixed-dim": "#ffb59e",
+                    "on-primary-fixed-variant": "#852400",
+                    "on-surface": "#e5e2e1",
+                    "inverse-surface": "#e5e2e1",
+                    "surface": "#131313",
+                    "primary-fixed": "#ffdbd0",
+                    "on-secondary-container": "#00686f",
+                    "secondary-fixed": "#7df4ff",
+                    "tertiary-fixed": "#e9ddff",
+                    "on-tertiary-fixed-variant": "#5700c9",
+                    "secondary": "#d3fbff",
+                    "surface-container-low": "#1c1b1b",
+                    "on-tertiary": "#3c0090",
+                    "on-error-container": "#ffdad6",
+                    "on-secondary-fixed": "#002022",
+                    "on-secondary-fixed-variant": "#004f54"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "gutter": "24px",
+                    "margin-desktop": "64px",
+                    "container-max": "1280px",
+                    "stack-sm": "8px",
+                    "unit": "4px",
+                    "stack-md": "24px",
+                    "stack-lg": "48px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Hanken Grotesk"],
+                    "code-sm": ["JetBrains Mono"],
+                    "body-md": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "headline-xl": ["Hanken Grotesk"],
+                    "label-caps": ["JetBrains Mono"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "code-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "headline-xl": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #050505;
+            background-image: 
+                linear-gradient(to right, rgba(38, 38, 38, 0.1) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(38, 38, 38, 0.1) 1px, transparent 1px);
+            background-size: 32px 32px;
+            color: #e5e2e1;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glow-border {
+            position: relative;
+        }
+        .glow-border::after {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(45deg, #ffb59e, transparent, #00eefc);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+        .neural-tree-bg {
+            mask-image: linear-gradient(to bottom, black 50%, transparent);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-outline-variant/30 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 w-full">
+<div class="flex items-center gap-stack-sm">
+<span class="material-symbols-outlined text-primary">terminal</span>
+<h1 class="font-headline-md text-headline-md-mobile md:text-headline-md tracking-tighter text-primary italic">NEURAL LEARN</h1>
+</div>
+<nav class="hidden md:flex gap-stack-md items-center">
+<a class="font-label-caps text-label-caps text-primary hover:text-primary transition-colors" href="#">Curriculum</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Benchmarks</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Lab</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Community</a>
+</nav>
+<div class="flex items-center gap-stack-sm">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">account_circle</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer md:hidden">menu</span>
+</div>
+</header>
+<main class="pt-16">
+<!-- Hero Section -->
+<section class="relative min-h-[795px] flex items-center justify-center px-margin-mobile overflow-hidden">
+<div class="absolute inset-0 z-0 opacity-40 neural-tree-bg">
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-cover bg-center mix-blend-screen" data-alt="A complex, glowing neural network visualization that looks like a digital tree or root system made of data packets and light filaments. The structure is rendered in vibrant primary orange and deep blacks, with a high-tech, futuristic aesthetic. The lighting is cinematic with subtle bokeh effects in the background." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCJmjaOHFOCXPmjiQUGXmvNva_KR-DMNkJ4iciiGN6oCbjtY5NFmcVRz5sTnOwpQXVjwWqf71dLwsO5ot-zoqoFRa0O7ObWKE_s6VtD0jNCI3caD-E_FmGCYscxzvqu0Ry-cW_Gy41LYJ7jr4GGHNV2Bp3Wp2kLmpefonlnNySxVZBu-IiepZ7lkakFax4a6NltDcwaa-KQzq1GKRSTwtBgL-DavXmVWGE0h9Q68MaQ5jl8vTuYLex39w')"></div>
+</div>
+<div class="relative z-10 max-w-container-max mx-auto text-center">
+<div class="mb-stack-md flex justify-center">
+<span class="px-3 py-1 border border-primary/30 rounded-full font-code-sm text-code-sm text-primary bg-primary/5">
+                        // SYSTEM STATUS: OPERATIONAL
+                    </span>
+</div>
+<h2 class="font-headline-xl text-headline-lg-mobile md:text-headline-xl mb-stack-md max-w-4xl mx-auto">
+                    Master the Brain Behind Your Company's AI
+                </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-stack-lg max-w-2xl mx-auto">
+                    A unified curriculum designed for the next generation of AI architects. Turn scattered data into coherent memory systems.
+                </p>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-stack-md">
+<button id="get-started-btn" class="w-full sm:w-auto px-stack-lg py-3 bg-black border border-primary text-primary font-label-caps text-label-caps hover:bg-primary hover:text-black transition-all active:scale-95">
+                        GET STARTED
+                    </button>
+<button class="w-full sm:w-auto px-stack-lg py-3 bg-transparent border border-on-surface/30 text-on-surface font-label-caps text-label-caps hover:border-on-surface transition-all active:scale-95">
+                        EXPLORE COURSES
+                    </button>
+</div>
+</div>
+</section>
+<!-- Enrollment Form Section -->
+<section id="enroll" class="py-stack-lg px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto scroll-mt-20">
+<div class="max-w-xl mx-auto bg-surface-container-low border border-outline-variant/30 p-8 glow-border">
+<div class="mb-stack-md text-center">
+<span class="font-code-sm text-code-sm text-primary uppercase tracking-widest">// REQUEST ACCESS</span>
+<h3 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg mt-unit">Join the Waitlist</h3>
+<p class="font-body-md text-on-surface-variant mt-unit">Enter your details to reserve a spot in the next cohort.</p>
+</div>
+<form id="enroll-form" class="flex flex-col gap-stack-md">
+<div class="flex flex-col gap-stack-sm">
+<label class="font-label-caps text-label-caps text-on-surface-variant" for="name">NAME</label>
+<input class="bg-surface-container-lowest border border-outline-variant/40 rounded px-4 py-3 font-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary transition-colors" id="name" name="name" placeholder="Ada Lovelace" required="" type="text"/>
+</div>
+<div class="flex flex-col gap-stack-sm">
+<label class="font-label-caps text-label-caps text-on-surface-variant" for="email">EMAIL</label>
+<input class="bg-surface-container-lowest border border-outline-variant/40 rounded px-4 py-3 font-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary transition-colors" id="email" name="email" placeholder="ada@example.com" required="" type="email"/>
+</div>
+<div class="flex flex-col gap-stack-sm">
+<label class="font-label-caps text-label-caps text-on-surface-variant" for="message">MESSAGE (OPTIONAL)</label>
+<textarea class="bg-surface-container-lowest border border-outline-variant/40 rounded px-4 py-3 font-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary transition-colors resize-none" id="message" name="message" placeholder="Tell us about your goals..." rows="3"></textarea>
+</div>
+<button class="mt-stack-sm w-full px-stack-lg py-3 bg-black border border-primary text-primary font-label-caps text-label-caps hover:bg-primary hover:text-black transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed" id="submit-btn" type="submit">
+                        SUBMIT REQUEST
+                    </button>
+<p class="hidden font-code-sm text-code-sm text-center" id="form-status"></p>
+</form>
+</div>
+</section>
+<!-- Stats Grid -->
+<section class="py-stack-lg border-y border-outline-variant/20 bg-surface-container-lowest">
+<div class="max-w-container-max mx-auto px-margin-mobile grid grid-cols-2 md:grid-cols-4 gap-stack-md text-center">
+<div class="flex flex-col gap-unit">
+<span class="font-headline-md text-primary">99.7%</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant uppercase tracking-widest">Relevance</span>
+</div>
+<div class="flex flex-col gap-unit">
+<span class="font-headline-md text-primary">100%</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant uppercase tracking-widest">Recall</span>
+</div>
+<div class="flex flex-col gap-unit">
+<span class="font-headline-md text-primary">&lt; 200ms</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant uppercase tracking-widest">Latency</span>
+</div>
+<div class="flex flex-col gap-unit">
+<span class="font-headline-md text-primary">115K</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant uppercase tracking-widest">Active Learners</span>
+</div>
+</div>
+</section>
+<!-- Why Neural Learn? Bento Grid -->
+<section class="py-stack-lg px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="mb-stack-lg text-center md:text-left">
+<span class="font-code-sm text-code-sm text-primary uppercase tracking-widest">// CORE VALUE</span>
+<h3 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg mt-unit">Why Neural Learn?</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Large Feature Card -->
+<div class="md:col-span-8 bg-surface-container-low border border-outline-variant/30 p-8 glow-border group">
+<div class="flex flex-col h-full justify-between">
+<div>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary text-3xl">psychology</span>
+<h4 class="font-headline-md">Context-Aware Architectures</h4>
+</div>
+<p class="font-body-md text-on-surface-variant max-w-xl">
+                                Traditional AI learning is stateless. We teach you how to build persistent memory into your agents, ensuring they retain context across every interaction.
+                            </p>
+</div>
+<div class="mt-stack-lg border-t border-outline-variant/20 pt-stack-md flex justify-between items-end">
+<div class="space-y-2">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="font-code-sm text-xs text-on-surface-variant">Live Neural Processing</span>
+</div>
+<div class="h-1 w-48 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[85%]"></div>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Small Feature Card -->
+<div class="md:col-span-4 bg-surface-container-low border border-outline-variant/30 p-8 flex flex-col gap-4">
+<span class="material-symbols-outlined text-secondary-container text-4xl">bolt</span>
+<h4 class="font-headline-md">High-Performance Pipelines</h4>
+<p class="font-body-md text-on-surface-variant">
+                        Learn to optimize for speed without sacrificing precision. Parallel execution strategies for LLMs.
+                    </p>
+</div>
+<!-- Another Feature Row -->
+<div class="md:col-span-4 bg-surface-container-low border border-outline-variant/30 p-8 flex flex-col gap-4">
+<span class="material-symbols-outlined text-tertiary text-4xl">hub</span>
+<h4 class="font-headline-md">Hybrid Learning</h4>
+<p class="font-body-md text-on-surface-variant">
+                        Combining human-centric design with machine-optimized performance frameworks.
+                    </p>
+</div>
+<div class="md:col-span-8 bg-surface-container-low border border-outline-variant/30 p-8 flex flex-col md:flex-row gap-8 items-center">
+<div class="flex-1">
+<h4 class="font-headline-md mb-2">Neural Lab: Benchmarks</h4>
+<p class="font-body-md text-on-surface-variant">
+                            Real-time performance testing against industry standards like GPT-4o and Gemini 1.5 Pro.
+                        </p>
+</div>
+<div class="w-full md:w-1/2 aspect-video bg-black rounded border border-outline-variant/20 overflow-hidden relative">
+<div class="absolute inset-0 p-4 font-code-sm text-[10px] text-primary/60 overflow-hidden">
+                            [SYSTEM_QUERY]: Init Benchmark Sequence...<br/>
+                            [DATA]: 1024-nodes active<br/>
+                            [LATENCY]: 18ms<br/>
+                            [RECALL]: 99.8%<br/>
+                            &gt; processing layer 4...<br/>
+                            &gt; mapping neural weights...
+                         </div>
+<div class="absolute bottom-0 left-0 right-0 h-1/2 bg-gradient-to-t from-black to-transparent"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Logo Cloud -->
+<section class="py-stack-lg overflow-hidden border-t border-outline-variant/10">
+<div class="max-w-container-max mx-auto px-margin-mobile text-center mb-stack-md">
+<span class="font-label-caps text-label-caps text-on-surface-variant">TRUSTED BY INNOVATORS</span>
+</div>
+<div class="flex whitespace-nowrap gap-stack-lg items-center animate-[marquee_20s_linear_infinite]">
+<div class="flex items-center gap-2 opacity-50 grayscale hover:grayscale-0 hover:opacity-100 transition-all cursor-default">
+<span class="material-symbols-outlined">dataset</span>
+<span class="font-headline-md text-primary">SMALLEST.AI</span>
+</div>
+<div class="flex items-center gap-2 opacity-50 grayscale hover:grayscale-0 hover:opacity-100 transition-all cursor-default">
+<span class="material-symbols-outlined">neurology</span>
+<span class="font-headline-md text-primary">NEUROFORM</span>
+</div>
+<div class="flex items-center gap-2 opacity-50 grayscale hover:grayscale-0 hover:opacity-100 transition-all cursor-default">
+<span class="material-symbols-outlined">sync</span>
+<span class="font-headline-md text-primary">SYNTRIX</span>
+</div>
+<div class="flex items-center gap-2 opacity-50 grayscale hover:grayscale-0 hover:opacity-100 transition-all cursor-default">
+<span class="material-symbols-outlined">layers</span>
+<span class="font-headline-md text-primary">COMPOSIO</span>
+</div>
+<div class="flex items-center gap-2 opacity-50 grayscale hover:grayscale-0 hover:opacity-100 transition-all cursor-default">
+<span class="material-symbols-outlined">category</span>
+<span class="font-headline-md text-primary">CALSOFT</span>
+</div>
+<!-- Duplicate for seamless scroll -->
+<div class="flex items-center gap-2 opacity-50 grayscale hover:grayscale-0 hover:opacity-100 transition-all cursor-default">
+<span class="material-symbols-outlined">dataset</span>
+<span class="font-headline-md text-primary">SMALLEST.AI</span>
+</div>
+<div class="flex items-center gap-2 opacity-50 grayscale hover:grayscale-0 hover:opacity-100 transition-all cursor-default">
+<span class="material-symbols-outlined">neurology</span>
+<span class="font-headline-md text-primary">NEUROFORM</span>
+</div>
+<div class="flex items-center gap-2 opacity-50 grayscale hover:grayscale-0 hover:opacity-100 transition-all cursor-default">
+<span class="material-symbols-outlined">sync</span>
+<span class="font-headline-md text-primary">SYNTRIX</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant/20 flex flex-col gap-stack-md px-margin-mobile md:px-margin-desktop py-stack-lg w-full">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-stack-lg">
+<div class="flex flex-col gap-stack-sm">
+<div class="flex items-center gap-unit">
+<span class="material-symbols-outlined text-primary">terminal</span>
+<span class="text-primary font-bold font-headline-md">NEURAL LEARN</span>
+</div>
+<p class="font-code-sm text-code-sm text-on-surface-variant">
+                    Operationalizing AI Knowledge for the Next Millennium.
+                </p>
+</div>
+<div class="flex flex-col gap-unit">
+<span class="font-label-caps text-label-caps text-primary mb-2">SYSTEM</span>
+<a class="font-code-sm text-code-sm text-on-surface-variant hover:text-secondary-fixed-dim hover:underline underline-offset-4 transition-colors" href="#">Architecture</a>
+<a class="font-code-sm text-code-sm text-on-surface-variant hover:text-secondary-fixed-dim hover:underline underline-offset-4 transition-colors" href="#">Benchmarks</a>
+<a class="font-code-sm text-code-sm text-on-surface-variant hover:text-secondary-fixed-dim hover:underline underline-offset-4 transition-colors" href="#">Lab Access</a>
+</div>
+<div class="flex flex-col gap-unit">
+<span class="font-label-caps text-label-caps text-primary mb-2">LEGAL</span>
+<a class="font-code-sm text-code-sm text-on-surface-variant hover:text-secondary-fixed-dim hover:underline underline-offset-4 transition-colors" href="#">Privacy Protocol</a>
+<a class="font-code-sm text-code-sm text-on-surface-variant hover:text-secondary-fixed-dim hover:underline underline-offset-4 transition-colors" href="#">Terms of Service</a>
+<a class="font-code-sm text-code-sm text-on-surface-variant hover:text-secondary-fixed-dim hover:underline underline-offset-4 transition-colors" href="#">System Status</a>
+</div>
+<div class="flex flex-col gap-unit">
+<span class="font-label-caps text-label-caps text-primary mb-2">SOCIAL</span>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer transition-colors">terminal</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer transition-colors">hub</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer transition-colors">psychology</span>
+</div>
+</div>
+</div>
+<div class="border-t border-outline-variant/10 pt-stack-md flex flex-col md:flex-row justify-between items-center gap-stack-sm">
+<span class="font-code-sm text-code-sm text-on-surface-variant">© 2024 NEURAL LEARN. DATA OPERATIONALIZED.</span>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+<span class="font-code-sm text-xs text-on-surface-variant">ALL SYSTEMS NOMINAL</span>
+</div>
+</div>
+</footer>
+<style>
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+    </style>
+<script>
+        // Micro-interactions
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mouseenter', () => {
+                const glow = button.querySelector('.glow-border');
+                if(glow) glow.style.opacity = '1';
+            });
+        });
+
+        // Sticky Header Effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('bg-background/95', 'shadow-xl');
+            } else {
+                header.classList.remove('bg-background/95', 'shadow-xl');
+            }
+        });
+
+        // "GET STARTED" scrolls to enrollment form
+        document.getElementById('get-started-btn').addEventListener('click', () => {
+            document.getElementById('enroll').scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('name').focus();
+        });
+
+        // ===== Google Sheets 연동 =====
+        // 아래 GAS_URL 값을 Apps Script 배포 후 받은 웹앱 URL로 교체하세요.
+        const GAS_URL = 'https://script.google.com/macros/s/AKfycbwQ2oo0xbFXYZwmuh3qjwHg-UVRiX4-rq8OBh4YeO3njkd5vWISZeeq6m5gdpda5qgSbA/exec';
+
+        const enrollForm = document.getElementById('enroll-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const formStatus = document.getElementById('form-status');
+
+        function showStatus(message, isError) {
+            formStatus.textContent = message;
+            formStatus.classList.remove('hidden', 'text-primary', 'text-error');
+            formStatus.classList.add(isError ? 'text-error' : 'text-primary');
+        }
+
+        enrollForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            if (GAS_URL === 'YOUR_APPS_SCRIPT_WEB_APP_URL') {
+                showStatus('// ERROR: Apps Script URL이 설정되지 않았습니다.', true);
+                return;
+            }
+
+            const data = {
+                name: document.getElementById('name').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                message: document.getElementById('message').value.trim()
+            };
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'SUBMITTING...';
+            showStatus('// TRANSMITTING DATA...', false);
+
+            try {
+                // no-cors 방식: Apps Script 웹앱으로 전송 (응답 본문은 읽지 않음)
+                await fetch(GAS_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(data)
+                });
+
+                showStatus('// SUCCESS: 신청이 접수되었습니다.', false);
+                enrollForm.reset();
+            } catch (err) {
+                showStatus('// ERROR: 전송에 실패했습니다. 잠시 후 다시 시도해주세요.', true);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'SUBMIT REQUEST';
+            }
+        });
+    </script>
+</body></html>
